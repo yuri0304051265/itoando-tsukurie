@@ -1,0 +1,137 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ツクリエは、見積書・請求書・領収書の作成と月別売上集計ができる、ブラウザで開く1ファイルの買い切りツールです。イトアンド販売、2,980円（税込）。">
+<title>ツクリエ｜見積・請求・売上集計を1ファイルで</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#10281f;background:#f1f9f4;line-height:1.75}
+.draft{background:#0a3d2b;color:#fff;text-align:center;padding:8px;font-size:13px}
+.hero{background:linear-gradient(150deg,#0d6e46 0%,#0f9d63 55%,#2fbf7a 100%);color:#fff;padding:72px 20px 64px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(ellipse at center,rgba(255,255,255,.22),transparent 65%)}
+.hero>*{position:relative;z-index:1}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 16px;font-size:13px;letter-spacing:.12em}
+.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.25;margin:18px auto 14px;max-width:860px}
+.hero h1 .hl{color:#ffe08a}
+.hero p{max-width:700px;margin:0 auto;font-size:17px;opacity:.96}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}.badge{background:#fff;color:#0d6e46;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700}
+.cta{display:inline-block;background:linear-gradient(180deg,#ffb03a,#f58a07);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:15px 40px;margin-top:28px;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:17px}
+.cta-note{font-size:13px;opacity:.9;margin-top:10px}
+main{max-width:1040px;margin:0 auto;padding:44px 18px 64px}
+section{margin:0 0 44px}
+h2{font-size:clamp(24px,4vw,32px);text-align:center;margin:0 0 8px;color:#0a3d2b}
+h2 .accent{color:#0f9d63}
+.lead{text-align:center;color:#476b5a;margin:0 auto 26px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pain{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 18px rgba(13,110,70,.08);border-top:5px solid #f58a07}
+.pain b{display:block;font-size:18px;margin-bottom:6px;color:#0a3d2b}
+.arrow{text-align:center;font-size:26px;color:#0f9d63;font-weight:800;margin:6px 0}
+.solve{background:linear-gradient(160deg,#0d6e46,#0f9d63);color:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(13,110,70,.25)}
+.solve b{display:block;font-size:19px;margin-bottom:6px}
+.solve .tag{display:inline-block;background:#ffe08a;color:#0a3d2b;font-weight:800;font-size:12px;border-radius:999px;padding:2px 12px;margin-bottom:10px}
+.card{background:#fff;border:1px solid #d3efe0;border-radius:16px;padding:22px;box-shadow:0 3px 14px rgba(13,110,70,.06)}
+.card b{display:block;font-size:18px;margin-bottom:6px;color:#0d6e46}
+.card .ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#e2f5ea;font-size:22px;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 3px 14px rgba(13,110,70,.06)}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#0f9d63;color:#fff;font-weight:800;font-size:20px;margin-bottom:10px}
+.step b{display:block;font-size:17px;color:#0a3d2b}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(13,110,70,.06)}
+th,td{border-bottom:1px solid #e0f2e7;padding:14px;text-align:left;vertical-align:top}
+thead th{background:#0d6e46;color:#fff;text-align:center}
+tbody th{width:28%;color:#0d6e46;background:#edf8f1}
+td.c{text-align:center}
+.ok{color:#0f9d63;font-weight:800}.ng{color:#9ab8a9}
+.note{background:#fff8e6;border:1px solid #f5d98b;border-radius:14px;padding:16px;margin-top:16px}
+.price{background:linear-gradient(160deg,#0a3d2b,#0d6e46);color:#fff;border-radius:20px;padding:44px 24px;text-align:center}
+.price h2{color:#fff}.price .amount{font-size:44px;font-weight:800;color:#ffe08a}
+.price .cta{margin-top:18px}
+footer{text-align:center;color:#6b8a7a;font-size:13px;padding:0 18px 40px}
+</style></head><body>
+<header class="hero">
+<div class="kicker">イトアンド｜個人事業主・フリーランスの書類仕事に</div>
+<h1>見積・請求・売上集計を、<br><span class="hl">1ファイル</span>で終わらせる。</h1>
+<p>「ツクリエ」は、ブラウザで開いて使う書類作成ツールです。取引先ごとに見積書・請求書を作り、別途手入力した売上・経費の月ごとの差引額まで同じツールで確認できます。請求書の金額が売上集計へ自動で転記されるわけではありません。</p>
+<div class="badges"><span class="badge">単独HTMLファイル</span><span class="badge">印刷・PDF保存</span><span class="badge">買い切り 2,980円（税込）</span></div>
+<a class="cta" href="#price">価格を見る</a>
+<div class="cta-note">専用ソフトのインストールは不要です</div>
+</header>
+<main>
+
+<section><h2>こんな<span class="accent">お悩み</span>、ありませんか</h2>
+<p class="lead">書類仕事の面倒は、だいたいこの3つに集まります。</p>
+<div class="grid">
+<div class="pain"><b>書類ごとにファイルが散らかる</b>見積はこのファイル、請求は別テンプレート、集計はまた別。探す時間がいちばん無駄です。</div>
+<div class="pain"><b>月末に売上を数え直す</b>登録した売上と経費を、月ごとに手で足し直していませんか。（入金・未請求の管理は現行版ではできません）</div>
+<div class="pain"><b>高機能すぎて使いこなせない</b>必要なのは、書類を出して、集計が見えること。それだけをシンプルに。</div>
+</div>
+<div class="arrow">▼ ▼ ▼</div>
+<div class="grid">
+<div class="solve"><span class="tag">解決 1</span><b>書類は1ファイルに集約</b>見積・請求・領収・納品・発注を、同じツールの同じ流れで作れます。</div>
+<div class="solve"><span class="tag">解決 2</span><b>月別集計が見える</b>売上・経費は集計画面へ別途手入力します。登録した金額を月ごとに集計し、差引額をその場で確認できます（請求書からの自動転記はありません）。</div>
+<div class="solve"><span class="tag">解決 3</span><b>開いて、入れて、出すだけ</b>ブラウザでファイルを開き、取引先と金額を入れて印刷・PDF保存。</div>
+</div></section>
+
+<section><h2><span class="accent">機能</span>一覧</h2>
+<p class="lead">現行版でできることは、こちらです。</p>
+<div class="grid">
+<div class="card"><span class="ico">🧾</span><b>見積書・請求書・領収書</b>書類番号・明細・数量・単価・税率を入れて、そのまま印刷・PDF保存。請求書にはインボイス登録番号欄と税率ごとの小計・消費税額の表示があります。</div>
+<div class="card"><span class="ico">📦</span><b>納品書・発注書</b>同じ入力の流れで、取引まわりの書類をまとめて作成。</div>
+<div class="card"><span class="ico">📊</span><b>売上・経費の月別集計＋グラフ</b>「売上集計」で売上・経費を入力し、月別表を確認できます。左メニューの「グラフ」に切り替えると、同じデータの月別棒グラフと合計が表示されます。</div>
+<div class="card"><span class="ico">🗂</span><b>書類の保存履歴</b>保存した書類の一覧を残せます（履歴は概要表示で、明細の復元・再編集はできません）。同じ種類・同じ番号の書類は重複保存を止め、金額が違う場合は印刷・PDF保存も止めます（対象は、番号を入力した見積・請求・領収の参照可能な保存履歴と、ツール内の印刷ボタンからの印刷に限ります。履歴はこのブラウザ内に保存されます。ファイルの移動・改名、端末やブラウザの変更、保存データの削除で参照できなくなる場合があります）。</div>
+<div class="card"><span class="ico">🌐</span><b>ブラウザで開くだけ</b>専用ソフトのインストールは不要。HTMLファイルを開いて使います。</div>
+</div></section>
+
+<section><h2>月ごとの動きが、<span class="accent">グラフ</span>で見える</h2>
+<p class="lead">「売上集計」で売上・経費を入力し、月別表を確認できます。左メニューの「グラフ」に切り替えると、同じデータの月別棒グラフと合計が表示されます。月別表とグラフを切り替えて確認でき、「今月はどうだったか」が一目で分かります。</p>
+<div class="card" style="text-align:center">
+<svg viewBox="0 0 640 300" role="img" aria-label="月別グラフの表示イメージ（サンプル）" style="max-width:640px;width:100%;height:auto">
+<line x1="60" y1="250" x2="620" y2="250" stroke="#cfe8da" stroke-width="2"/>
+<g font-size="13" fill="#476b5a" text-anchor="middle">
+<rect x="90" y="110" width="34" height="140" rx="4" fill="#0f9d63"/><rect x="128" y="200" width="34" height="50" rx="4" fill="#f58a07"/><rect x="166" y="160" width="34" height="90" rx="4" fill="#0a3d2b"/><text x="145" y="275">10月</text>
+<rect x="270" y="80" width="34" height="170" rx="4" fill="#0f9d63"/><rect x="308" y="185" width="34" height="65" rx="4" fill="#f58a07"/><rect x="346" y="145" width="34" height="105" rx="4" fill="#0a3d2b"/><text x="325" y="275">11月</text>
+<rect x="450" y="50" width="34" height="200" rx="4" fill="#0f9d63"/><rect x="488" y="195" width="34" height="55" rx="4" fill="#f58a07"/><rect x="526" y="105" width="34" height="145" rx="4" fill="#0a3d2b"/><text x="505" y="275">12月</text>
+</g>
+<g font-size="13" fill="#10281f"><rect x="90" y="12" width="14" height="14" rx="3" fill="#0f9d63"/><text x="110" y="24">売上</text><rect x="170" y="12" width="14" height="14" rx="3" fill="#f58a07"/><text x="190" y="24">経費</text><rect x="250" y="12" width="14" height="14" rx="3" fill="#0a3d2b"/><text x="270" y="24">差引</text></g>
+</svg>
+<p style="color:#476b5a;font-size:14px;margin:8px 0 0">※表示イメージです（サンプル）。実際のグラフは、登録した金額から自動で描かれます。差引がマイナスの月は基準線より下に表示されます。</p>
+</div></section>
+
+<section><h2>使い方は<span class="accent">3ステップ</span></h2>
+<p class="lead">覚える操作は、これだけです。</p>
+<div class="steps">
+<div class="step"><span class="num">1</span><b>ファイルを開く</b>購入後にお渡しするHTMLファイルをブラウザで開きます。</div>
+<div class="step"><span class="num">2</span><b>入力する</b>取引先・明細・金額を入れるだけ。合計は自動で計算されます。</div>
+<div class="step"><span class="num">3</span><b>印刷・PDF保存</b>そのまま印刷、またはPDFとして保存できます。PDFの送付は、ご利用者自身でメール等から行ってください（本ツールに送付機能はありません）。</div>
+</div></section>
+
+<section><h2>現行版の<span class="accent">機能と注意</span></h2>
+<p class="lead">できること・できないことを、正直に並べます。</p>
+<table>
+<thead><tr><th>項目</th><th>ツクリエ現行版</th><th>注意</th></tr></thead>
+<tbody>
+<tr><th>見積〜請求の作成</th><td class="c"><span class="ok">○</span> 同じツールで作成</td><td>見積・請求・領収・納品・発注が対象です</td></tr>
+<tr><th>月別売上・経費集計</th><td class="c"><span class="ok">○</span> 手入力した金額を「売上集計」で月別表表示、「グラフ」で月別棒グラフと合計表示</td><td>請求書からの自動転記はありません。登録した売上明細の個別編集・削除はできません</td></tr>
+<tr><th>CSVの取り込み</th><td class="c"><span class="ng">×</span> 非対応</td><td>金額は画面へ手入力します</td></tr>
+<tr><th>入金・未請求の管理</th><td class="c"><span class="ng">×</span> 非対応</td><td>入金状況は別途管理が必要です</td></tr>
+<tr><th>保存履歴</th><td class="c">概要の一覧表示</td><td>明細の復元・再編集はできません。重複保存・異額印刷の停止は、番号を入力した見積・請求・領収の参照可能な保存履歴とツール内印刷ボタンが対象です</td></tr>
+<tr><th>導入の手間</th><td class="c">HTMLファイルを開く</td><td>専用ソフトのインストールは不要です</td></tr>
+<tr><th>料金の形</th><td class="c">買い切り 2,980円（税込）</td><td>STORESで販売中</td></tr>
+</tbody></table>
+<p class="note">税務・法務の判断（消費税の申告判断や契約内容の適法性）は保証しません。必要に応じて専門家にご確認ください。保存した書類は概要の一覧表示で、明細の復元・再編集はできません。売上・経費は集計画面へ別途手入力するもので、請求書から自動転記されません。重複保存・異額印刷の停止は、番号を入力した見積・請求・領収の参照可能な保存履歴とツール内印刷ボタンに限ります。登録した売上明細の個別編集・削除はできません。PDFの送付はご利用者自身が行ってください。外部通信の実機実測は未実施のため、通信の有無を断定しません。日付が変わる時間帯に画面を開いたままにすると、前日の日付が残る場合があります。翌日は再読み込みしてから入力してください。</p>
+</section>
+
+<section><h2><span class="accent">動作環境</span></h2>
+<table>
+<tbody>
+<tr><th>対応ブラウザ</th><td>実機確認済みは macOS上のSafari と macOS上のGoogle Chrome のみです。Windows、スマートフォン・タブレット、その他ブラウザでの動作は未確認で、保証しません。</td></tr>
+<tr><th>印刷・PDF</th><td>ブラウザの印刷機能を使います。設定によりPDFの上下端に日時やファイルパス等のヘッダー・フッタが入る場合があります（印刷設定で非表示にできます）。</td></tr>
+<tr><th>データの保存</th><td>データはご利用のブラウザ内に保存されます。ファイルの移動・改名、端末やブラウザの変更、保存データの削除などにより、履歴を参照できなくなる場合があります。重要な書類はPDFでも保管してください。</td></tr>
+</tbody></table></section>
+
+<section class="price" id="price"><h2>価格</h2>
+<div class="amount">2,980円（税込）</div>
+<p>買い切りです。決済完了後、直ちにダウンロード可能です。お客様のご都合による返品・キャンセル・返金には応じかねます。ファイル破損等の欠陥がある場合は、再提供または返金にて対応します。</p>
+<a class="cta" href="https://itoando.stores.jp/items/6b2b36d567f025b53705abf7">STORESで購入する</a>
+</section>
+</main>
+<section><h2>サポート・改善要望</h2><p>不具合や「こうしてほしい」はこちらから。いただいた要望は改善の参考にします。</p><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdmoX-ZndDd7k_6Pc-TZH5IZo4Iu_xoZbHU5sd_kHe65vRZsA/viewform">サポート受付フォーム</a></section>
+<footer>ツクリエ／ イトアンド</footer>
+</body></html>
